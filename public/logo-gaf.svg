@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="gafBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A3B52"/>
+      <stop offset="100%" stop-color="#1A2230"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="22" ry="22" fill="url(#gafBg)"/>
+  <!-- subtle inner highlight -->
+  <rect x="2" y="2" width="196" height="196" rx="20" ry="20" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <!-- GAF wordmark -->
+  <text x="100" y="118"
+        text-anchor="middle"
+        font-family="'Inter', 'Montserrat', Arial, sans-serif"
+        font-weight="900"
+        font-size="60"
+        letter-spacing="-2"
+        fill="#FFFFFF">GAF</text>
+  <!-- green accent dot -->
+  <circle cx="155" cy="145" r="5" fill="#78b742"/>
+</svg>

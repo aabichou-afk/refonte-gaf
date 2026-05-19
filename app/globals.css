@@ -96,3 +96,80 @@
     );
   }
 }
+
+/* ===========================================================
+   GAF v2 — additions à coller dans app/globals.css
+   ===========================================================*/
+
+/* Brand variables */
+:root {
+  --gaf-navy:   #243040;
+  --gaf-ink:    #161922;
+  --gaf-green:  #78b742;
+  --gaf-green-light: #a8d978;
+  --gaf-steel:  #565969;
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Body — slight grain for premium feel */
+body {
+  background: #ffffff;
+  color: var(--gaf-ink);
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* ============================================================
+   Marquee animations (carrousel logos clients infini)
+============================================================ */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+  will-change: transform;
+}
+.animate-marquee-reverse {
+  animation: marquee-reverse 36s linear infinite;
+  will-change: transform;
+}
+
+/* ============================================================
+   Selection
+============================================================ */
+::selection {
+  background: var(--gaf-green);
+  color: var(--gaf-ink);
+}
+
+/* ============================================================
+   Scrollbar premium (subtil)
+============================================================ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gaf-navy), var(--gaf-green));
+  border-radius: 10px;
+}
+
+/* ============================================================
+   Utility: reduce motion respect
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

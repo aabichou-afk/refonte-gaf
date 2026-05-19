@@ -4,6 +4,7 @@ const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
+    "./sections/**/*.{ts,tsx}",
     "./lib/**/*.{ts,tsx}",
   ],
   theme: {
@@ -78,13 +79,18 @@ const config: Config = {
           "linear-gradient(135deg, #5f9b2f 0%, #78b742 100%)",
       },
       animation: {
-        marquee: "marquee 35s linear infinite",
+        marquee: "marquee 32s linear infinite",
+        "marquee-reverse": "marquee-reverse 36s linear infinite",
         "fade-up": "fadeUp 0.6s ease-out both",
       },
       keyframes: {
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
+        },
+        "marquee-reverse": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
         },
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(20px)" },

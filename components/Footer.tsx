@@ -1,138 +1,149 @@
-import Link from "next/link";
-import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
-import { brand, nav } from "@/lib/content";
-import { Logo } from "./Logo";
+"use client";
 
-export function Footer() {
+import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
+const PHONE_DISPLAY = "07 66 71 48 80";
+const PHONE_LINK = "tel:+33766714880";
+
+const cols = [
+  {
+    title: "Services",
+    links: [
+      { label: "Porte-caisses",       href: "#services" },
+      { label: "Tracteurs semi",      href: "#services" },
+      { label: "Remorques",           href: "#services" },
+      { label: "Citernes & pompes",   href: "#services" },
+      { label: "Centre de formation", href: "/formations" },
+    ],
+  },
+  {
+    title: "L'entreprise",
+    links: [
+      { label: "À propos",      href: "/a-propos" },
+      { label: "Nos chauffeurs",href: "/rejoindre" },
+      { label: "Rejoignez-nous",href: "/rejoindre" },
+      { label: "Engagements",   href: "/engagements" },
+    ],
+  },
+  {
+    title: "Ressources",
+    links: [
+      { label: "Mentions légales",    href: "/legal" },
+      { label: "Politique cookies",   href: "/cookies" },
+      { label: "RGPD",                href: "/rgpd" },
+      { label: "Contact presse",      href: "#contact" },
+    ],
+  },
+];
+
+export default function Footer() {
   return (
-    <footer className="bg-ink-900 text-white/80 mt-24">
-      <div className="container-wide py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
-        {/* Brand col */}
-        <div className="md:col-span-5">
-          <div className="flex items-center gap-3">
-            <Logo className="h-12 w-12" />
-            <div>
-              <div className="text-lg font-bold tracking-wide text-white">
-                {brand.legalName}
+    <footer className="relative bg-[#0F1117] text-white pt-20 pb-10 overflow-hidden">
+      {/* glow line top */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#78b742]/50 to-transparent" />
+
+      <div className="relative max-w-7xl mx-auto px-6">
+        <div className="grid lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          {/* Brand block */}
+          <div className="lg:col-span-5">
+            <Link href="/" className="inline-flex items-center gap-3 group">
+              <div className="relative w-14 h-14 rounded-xl bg-[#243040] flex items-center justify-center shadow-lg overflow-hidden">
+                <span className="absolute inset-0 flex items-center justify-center text-white font-black text-xl tracking-tight">
+                  GAF
+                </span>
+                <Image
+                  src="/logo-gaf.svg"
+                  alt="GAF"
+                  fill
+                  className="object-contain p-2.5"
+                  onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
+                />
               </div>
-              <div className="text-xs uppercase tracking-wider2 text-white/50">
-                Transport · Commission · Formation
+              <div className="flex flex-col leading-tight">
+                <span className="text-white font-black text-lg">Groupe À Fret</span>
+                <span className="text-white/50 text-[10px] tracking-[0.2em] uppercase">
+                  Commissionnaire de transport
+                </span>
+              </div>
+            </Link>
+            <p className="mt-6 text-white/65 leading-relaxed max-w-md">
+              Spécialiste du transport routier en Île-de-France. 15 ensembles routiers,
+              20 collaborateurs, et la confiance des plus grands noms de la logistique.
+            </p>
+
+            <div className="mt-6 space-y-3 text-sm text-white/70">
+              <a href={PHONE_LINK} className="flex items-center gap-3 hover:text-white">
+                <span className="w-9 h-9 rounded-lg bg-[#78b742]/15 flex items-center justify-center">
+                  <Phone className="w-4 h-4 text-[#78b742]" />
+                </span>
+                <span className="font-semibold">{PHONE_DISPLAY}</span>
+              </a>
+              <a href="mailto:contact@groupegaf.fr" className="flex items-center gap-3 hover:text-white">
+                <span className="w-9 h-9 rounded-lg bg-[#78b742]/15 flex items-center justify-center">
+                  <Mail className="w-4 h-4 text-[#78b742]" />
+                </span>
+                <span>contact@groupegaf.fr</span>
+              </a>
+              <div className="flex items-start gap-3">
+                <span className="w-9 h-9 rounded-lg bg-[#78b742]/15 flex items-center justify-center mt-0.5">
+                  <MapPin className="w-4 h-4 text-[#78b742]" />
+                </span>
+                <span>Ris-Orangis · Essonne · Île-de-France</span>
               </div>
             </div>
-          </div>
-          <p className="mt-5 text-sm leading-relaxed text-white/65 max-w-md">
-            {brand.description}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2 text-xs uppercase tracking-wider2 text-white/60">
-            {brand.kpis.map((k) => (
-              <span
-                key={k.label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"
-              >
-                <span className="font-bold text-white">{k.value}</span>
-                <span>{k.label}</span>
-              </span>
-            ))}
-          </div>
-        </div>
 
-        {/* Sitemap */}
-        <div className="md:col-span-3">
-          <h4 className="text-sm font-semibold uppercase tracking-wider2 text-white">
-            Navigation
-          </h4>
-          <ul className="mt-5 space-y-2.5 text-sm">
-            {nav.flatMap((n) =>
-              n.children
-                ? [
-                    { label: n.label, href: n.href },
-                    ...n.children.map((c) => ({
-                      label: "↳ " + c.label,
-                      href: c.href,
-                    })),
-                  ]
-                : [{ label: n.label, href: n.href }]
-            ).map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="text-white/65 hover:text-accent transition"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Contact */}
-        <div className="md:col-span-4">
-          <h4 className="text-sm font-semibold uppercase tracking-wider2 text-white">
-            Contact
-          </h4>
-          <ul className="mt-5 space-y-3 text-sm">
-            <li className="flex items-start gap-3">
-              <Phone className="h-4 w-4 mt-0.5 text-accent" strokeWidth={2.2} />
+            <div className="mt-6 flex items-center gap-3">
               <a
-                href={`tel:${brand.phone.replace(/\s+/g, "")}`}
-                className="hover:text-accent"
+                href="https://www.linkedin.com/company/groupe-a-fret/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-11 h-11 rounded-xl bg-white/5 hover:bg-[#0A66C2] border border-white/10 hover:border-[#0A66C2] flex items-center justify-center transition-all group"
               >
-                {brand.phoneDisplay}
+                <Linkedin className="w-5 h-5 text-white/70 group-hover:text-white" />
               </a>
-            </li>
-            <li className="flex items-start gap-3">
-              <Mail className="h-4 w-4 mt-0.5 text-accent" strokeWidth={2.2} />
-              <a href={`mailto:${brand.email}`} className="hover:text-accent">
-                {brand.email}
-              </a>
-            </li>
-            <li className="flex items-start gap-3">
-              <MapPin
-                className="h-4 w-4 mt-0.5 text-accent"
-                strokeWidth={2.2}
-              />
-              <span>
-                {brand.address.line1}
-                <br />
-                {brand.address.zip} {brand.address.city}, {brand.address.country}
-              </span>
-            </li>
-          </ul>
-          <Link
-            href="/contact"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-accent transition"
-          >
-            Demander un devis
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="container-wide py-6 flex flex-col-reverse md:flex-row items-center justify-between gap-3 text-xs text-white/55">
-          <p>
-            © {new Date().getFullYear()} {brand.legalName}. Tous droits réservés.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link
-              href="/mentions-legales"
-              className="hover:text-white transition"
-            >
-              Mentions légales
-            </Link>
-            <Link
-              href="/politique-de-confidentialite"
-              className="hover:text-white transition"
-            >
-              Politique de confidentialité
-            </Link>
-            <Link
-              href="/termes-et-conditions"
-              className="hover:text-white transition"
-            >
-              Termes et conditions
-            </Link>
+            </div>
           </div>
+
+          {/* Nav columns */}
+          <div className="lg:col-span-7 grid sm:grid-cols-3 gap-8">
+            {cols.map((c) => (
+              <div key={c.title}>
+                <h3 className="text-white font-bold mb-5 text-sm tracking-wider uppercase">
+                  {c.title}
+                </h3>
+                <ul className="space-y-3">
+                  {c.links.map((l) => (
+                    <li key={l.label}>
+                      <Link
+                        href={l.href}
+                        className="text-white/65 hover:text-[#78b742] text-sm transition-colors inline-flex items-center gap-1.5 group"
+                      >
+                        <span className="w-0 group-hover:w-3 h-px bg-[#78b742] transition-all" />
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Certifications strip */}
+        <div className="py-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-xs text-white/50 font-semibold tracking-wider uppercase">
+          <span>🏛️ FNTR</span>
+          <span>🎓 Qualiopi</span>
+          <span>🌱 Objectif CO₂</span>
+          <span>🤝 OPCO Mobilités</span>
+        </div>
+
+        {/* Bottom */}
+        <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40">
+          <p>© {new Date().getFullYear()} Groupe À Fret — Tous droits réservés.</p>
+          <p>Conçu avec passion en Île-de-France · SIRET XXX XXX XXX</p>
         </div>
       </div>
     </footer>

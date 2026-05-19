@@ -1,120 +1,63 @@
-import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
-import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { brand } from "@/lib/content";
+/**
+ * GAF v2 — Root layout
+ * Drop ce fichier dans app/layout.tsx (remplace l'ancien après backup).
+ */
 
-const montserrat = Montserrat({
+import type { Metadata } from "next";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-inter",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(brand.url),
+  metadataBase: new URL("https://www.groupegaf.fr"),
   title: {
-    default: `${brand.name} · ${brand.tagline}`,
-    template: `%s · ${brand.name}`,
+    default: "Groupe À Fret — Commissionnaire de transport en Île-de-France",
+    template: "%s · GAF",
   },
-  description: brand.description,
-  applicationName: brand.legalName,
+  description:
+    "Spécialiste du transport routier : porte-caisses, tracteurs semi-remorques, remorques et formations. 15 ensembles routiers au service de DPD, DHL, Amazon, La Poste.",
   keywords: [
     "transport routier",
     "commissionnaire de transport",
-    "messagerie",
-    "caisse mobile",
+    "porte-caisse",
     "semi-remorque",
-    "formation transport",
-    "capacité de transport",
-    "FIMO",
-    "FCO",
-    "ADR",
-    "titre pro exploitant",
+    "formation chauffeur poids lourd",
+    "Qualiopi",
     "Île-de-France",
     "Ris-Orangis",
-    "GAF",
     "Groupe À Fret",
+    "GAF",
   ],
-  authors: [{ name: brand.legalName }],
   openGraph: {
+    title: "Groupe À Fret — Le transport, réinventé.",
+    description:
+      "15 ensembles routiers · 20 collaborateurs · 1,5 M€ de CA. Le partenaire transport des plus grandes enseignes logistiques de France.",
     type: "website",
     locale: "fr_FR",
-    url: brand.url,
-    siteName: brand.legalName,
-    title: `${brand.name} · ${brand.tagline}`,
-    description: brand.description,
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${brand.legalName} — ${brand.tagline}`,
-      },
-    ],
+    siteName: "Groupe À Fret",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${brand.name} · ${brand.tagline}`,
-    description: brand.description,
-    images: ["/og.jpg"],
-  },
-  alternates: { canonical: brand.url },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    title: "Groupe À Fret — Commissionnaire de transport",
+    description: "Le transport, réinventé. 15 ensembles routiers, certifié FNTR et Qualiopi.",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={montserrat.variable}>
-      <body className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-
-        {/* JSON-LD: Organization */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "MovingCompany",
-              name: brand.legalName,
-              alternateName: brand.name,
-              url: brand.url,
-              telephone: brand.phone,
-              email: brand.email,
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: brand.address.line1,
-                postalCode: brand.address.zip,
-                addressLocality: brand.address.city,
-                addressCountry: "FR",
-              },
-              areaServed: "France",
-              description: brand.description,
-              sameAs: [],
-            }),
-          }}
-        />
-      </body>
+    <html lang="fr" className={`${inter.variable} ${display.variable}`}>
+      <body className="font-sans antialiased bg-white text-[#161922]">{children}</body>
     </html>
   );
 }
